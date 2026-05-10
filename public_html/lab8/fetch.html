@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Search</title>
+    <style>
+        #results div {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Search For Recipes</h1>
+    <form onsubmit="submitForm(event)">
+        <label for="search">Search by Recipe Name:</label>
+        <input type="text" id="search" name="search" onkeyup="searchPartial(event)" placeholder="Type to search..." />
+        <input type="submit" value="Search" />
+    </form>
+
+    <div id="results"></div>
+
+    <script>
+        function submitForm(evt) {
+            evt.preventDefault();
+            var data = new FormData(evt.target);
+            fetchRecipes(data);
+        }
+
+        function searchPartial(evt) {
+            var data = new FormData();
+            data.append("search", evt.target.value);
+            fetchRecipes(data);
+        }
+
+        function fetchRecipes(data) {
+            fetch('fetch.php', {  // Corrected the path to fetch.php
+                method: 'POST',
+                body: data
+            })
+            .then(response => response.json())
+            .then(json => {
+                const resultsDiv = document.getElementById('results');
+                resultsDiv.innerHTML = '';  // Clear previous results
+
+                if (json.success) {
+                    json.data.forEach(recipe => {
+                        const div = document.createElement('div');
+                        div.innerHTML = `<a href="recipe.php?id=${recipe.RecipeID}">${recipe.RecipeName}</a>`;
+                        resultsDiv.appendChild(div);
+                    });
+                } else {
+                    resultsDiv.innerHTML = 'No recipes found.';
+                }
+            })
+            .catch(err => {
+                console.error('Error:', err);
+            });
+        }
+    </script>
+</body>
+</html>

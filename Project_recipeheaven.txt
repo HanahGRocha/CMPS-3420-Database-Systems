@@ -1,0 +1,5 @@
+These are the credentials for your group account. The username is for
+Artemis (SSH) as well as MariaDB. The password for both accounts is
+set as well:
+username: recipeheaven
+password: Nut65Vud
